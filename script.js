@@ -5,6 +5,12 @@ const longBreakTab = document.getElementById('long-break');
 const timeDisplay = document.getElementById('time');
 const statusLabel = document.getElementById('status');
 const timerCircle = document.querySelector('.timer circle');
+const settingsButton = document.getElementById('settings-button');
+const settingsModal = document.getElementById('settings-modal');
+const saveSettingsButton = document.getElementById('save-settings');
+const pomodoroDurationInput = document.getElementById('pomodoro-duration');
+const shortBreakDurationInput = document.getElementById('short-break-duration');
+const longBreakDurationInput = document.getElementById('long-break-duration');
 
 let timer;
 let isRunning = false;
@@ -12,22 +18,26 @@ let timeLeft = 25 * 60; // 25 minutes in seconds
 let originalTime = 25 * 60;
 const circumference = 2 * Math.PI * 115; // Circle circumference (2πr)
 
+let pomodoroDuration = 25 * 60;
+let shortBreakDuration = 5 * 60;
+let longBreakDuration = 15 * 60;
+
 timerCircle.style.strokeDasharray = circumference;
 timerCircle.style.strokeDashoffset = 0;
 
 pomodoroTab.addEventListener('click', () => {
   setActiveTab(pomodoroTab);
-  resetTimer(25 * 60); // 25 minutes
+  resetTimer(pomodoroDuration);
 });
 
 shortBreakTab.addEventListener('click', () => {
   setActiveTab(shortBreakTab);
-  resetTimer(5 * 60); // 5 minutes
+  resetTimer(shortBreakDuration);
 });
 
 longBreakTab.addEventListener('click', () => {
   setActiveTab(longBreakTab);
-  resetTimer(15 * 60); // 15 minutes
+  resetTimer(longBreakDuration);
 });
 
 function setActiveTab(activeTab) {
@@ -94,5 +104,27 @@ function toggleTimer() {
 }
 
 window.toggleTimer = toggleTimer;
+
+settingsButton.addEventListener('click', () => {
+  settingsModal.classList.add('active');
+});
+
+settingsModal.addEventListener('click', (event) => {
+  if (event.target === settingsModal) {
+    settingsModal.classList.remove('active');
+  }
+});
+
+saveSettingsButton.addEventListener('click', () => {
+  pomodoroDuration = pomodoroDurationInput.value * 60;
+  shortBreakDuration = shortBreakDurationInput.value * 60;
+  longBreakDuration = longBreakDurationInput.value * 60;
+
+  settingsModal.classList.remove('active');
+
+  // Reset the timer to the new pomodoro duration
+  setActiveTab(pomodoroTab);
+  resetTimer(pomodoroDuration);
+});
 
 timeDisplay.textContent = formatTime(timeLeft);
